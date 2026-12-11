@@ -1,0 +1,98 @@
+{% extends 'core/base.html' %}
+{% block title %}Cadastrar Livro | Taverna Literária{% endblock %}
+
+{% block conteudo %}
+
+<div class="container-form">
+
+    <div class="form-card">
+
+        <h1>Cadastrar Livro</h1>
+        <p class="subtitulo">
+            Preencha as informações do livro para adicioná-lo ao catálogo.
+        </p>
+
+        {% if form.non_field_errors %}
+            <div class="alert-erro">
+                {% for erro in form.non_field_errors %}
+                    <p>{{ erro }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="campo">
+                {{ form.codigo.label_tag }}
+                {{ form.codigo }}
+
+                {% for erro in form.codigo.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.titulo.label_tag }}
+                {{ form.titulo }}
+
+                {% for erro in form.titulo.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.autor.label_tag }}
+                {{ form.autor }}
+
+                {% for erro in form.autor.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.categoria.label_tag }}
+                {{ form.categoria }}
+
+                {% for erro in form.categoria.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.isbn.label_tag }}
+                {{ form.isbn }}
+
+                {% for erro in form.isbn.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+
+
+            <div class="campo">
+                {{ form.quantidade_total.label_tag }}
+                {{ form.quantidade_total }}
+
+                {% for erro in form.quantidade_total.errors %}
+                    <span class="erro">{{ erro }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="acoes-form">
+                <button type="submit" class="btn-primary">
+                    Cadastrar Livro
+                </button>
+
+                <a href="{% url 'catalogo' %}" class="btn-primary">
+                    Voltar
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

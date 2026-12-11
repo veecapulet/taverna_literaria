@@ -1,0 +1,57 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Início | Taverna Literária{% endblock %}
+
+{% block conteudo %}
+
+<section class="banner-livros">
+    <div class="slider-track">
+
+        {% for livro in livros %}
+            {% if livro.url_capa %}
+                <img
+                    src="{{ livro.url_capa }}"
+                    alt="{{ livro.titulo }}"
+                    class="capa-livro"
+                >
+            {% endif %}
+        {% endfor %}
+
+        {% for livro in livros %}
+            {% if livro.url_capa %}
+                <img
+                    src="{{ livro.url_capa }}"
+                    alt="{{ livro.titulo }}"
+                    class="capa-livro"
+                >
+            {% endif %}
+        {% endfor %}
+
+    </div>
+</section>
+
+<section class="menu-rapido">
+
+    <a href="{% url 'catalogo' %}" class="home-btn">
+        Catálogo
+    </a>
+
+    <a href="{% url 'livro_novo' %}" class="home-btn">
+        Cadastrar Livro
+    </a>
+
+    <a href="{% url 'cadastrar_cliente' %}" class="home-btn">
+        Cadastrar Cliente
+    </a>
+
+    <a href="{% url 'emprestimo_novo' %}" class="home-btn">
+        Fazer Empréstimo
+    </a>
+
+    <a href="{% url 'emprestimos' %}" class="home-btn">
+        Empréstimos Ativos
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}Excluir Livro | Taverna Literária{% endblock %}
+{% block conteudo %}
+
+<h2>Confirmar exclusão</h2>
+
+<p>
+    Tem certeza que deseja excluir o livro
+    <strong>{{ livro.titulo }}</strong>?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="acoes-form">
+    <button class="btn-primary" type="submit">
+        Sim
+    </button>
+
+    <a href="{% url 'catalogo' %}" class="btn-primary">
+        Voltar
+    </a>
+    </div>
+</form>
+
+{% endblock %}

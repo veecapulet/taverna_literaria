@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block conteudo %}
+
+<h1>Importar Livros</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Importar Arquivo
+    </button>
+</form>
+
+<hr>
+
+<h2>Livros cadastrados</h2>
+
+<table border="1">
+    <tr>
+        <th>Código</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Categoria</th>
+    </tr>
+
+    {% for livro in livros %}
+    <tr>
+        <td>{{ livro.codigo }}</td>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.autor }}</td>
+        <td>{{ livro.categoria }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

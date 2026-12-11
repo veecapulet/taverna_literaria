@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block title %}Catálogo | Taverna Literária{% endblock %}
+
+{% block conteudo %}
+<h2>Livros cadastrados</h2>
+
+<div class="catalogo">
+    {% for livro in livros %}
+    <div class="livro-card">
+        <img
+            src="{{ livro.url_capa }}"
+            alt="{{ livro.titulo }}"
+        >
+        <h3>Título: {{ livro.titulo }}</h3>
+        <p>Autor: {{ livro.autor }}</p>
+        <p>Categoria: {{ livro.categoria }}</p>
+        <p>Quantidade Total: {{ livro.quantidade_total }}</p>
+        <p>Disponíveis: {{ livro.quantidade_disponivel }}</p>
+
+        <div class="acoes-livrocatalogo">
+        <a class="btn-primary" href="{% url 'livro_editar' livro.codigo %}">Editar</a>
+        <a class="btn-primary" href="{% url 'livro_excluir' livro.codigo %}">Excluir</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

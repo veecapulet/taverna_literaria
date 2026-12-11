@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Biblioteca Taverna Literária{% endblock %}</title>
+    {% block estilos %}<link rel="stylesheet" href="{% static 'core/css/style.css' %}">{% endblock %}
+</head>
+<body>
+    {% include 'core/partials/navbar.html' with pagina=request.resolver_match.url_name %}
+    <main>
+        {% block conteudo%}{% endblock %}
+    </main>
+    {% include 'core/partials/rodape.html' with pagina=request.resolver_match.url_name %}
+</body>
+</html>

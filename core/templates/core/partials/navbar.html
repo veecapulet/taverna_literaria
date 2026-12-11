@@ -1,0 +1,8 @@
+<header>
+    <nav aria-label="Navegação principal">
+        <a class="logo" href="{% url 'inicio' %}">Biblioteca Taverna Literária</a>
+        <a href="{% url 'inicio' %}"{% if pagina == 'inicio' %} aria-current="page"{% endif %}>Início</a>
+        <a href="{% url 'catalogo' %}"{% if pagina == 'catalogo' %} aria-current="page"{% endif %}>Catálogo</a>
+        <a href="{% url 'emprestimos' %}"{% if pagina == 'emprestimos' %} aria-current="page"{% endif %}>Empréstimos</a>
+    </nav>
+</header>
